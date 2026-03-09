@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panel privado | VANTYX AI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true"></div>
+
+    <header class="site-header scrolled">
+      <div class="container nav-shell">
+        <a class="brand" href="index.html" aria-label="VANTYX AI inicio">
+          <span class="brand-mark">VX</span>
+          <span class="brand-copy">
+            <strong>VANTYX AI</strong>
+            <small>Private Control Panel</small>
+          </span>
+        </a>
+
+        <nav class="main-nav">
+          <a href="index.html">Volver a la landing</a>
+          <button id="panel-logout-btn" class="btn btn-ghost btn-auth" type="button">Cerrar sesión</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Panel privado</p>
+          <h1>Área de control</h1>
+          <p id="panel-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <section class="institutional-grid">
+          <article>
+            <h3>Usuario</h3>
+            <p id="user-name">-</p>
+          </article>
+          <article>
+            <h3>Email</h3>
+            <p id="user-email">-</p>
+          </article>
+          <article>
+            <h3>Rol</h3>
+            <p id="user-role">-</p>
+          </article>
+          <article>
+            <h3>Total ventas</h3>
+            <p id="sales-count">0</p>
+          </article>
+        </section>
+
+        <section class="section" style="padding-bottom: 2rem;">
+          <div class="contact-layout">
+            <div class="contact-intro">
+              <p class="eyebrow">Registro rápido</p>
+              <h2>Nueva venta</h2>
+              <p>Guarda ventas reales en Base44 usando la entidad <strong>Sale</strong>. Si en tu app se llama distinto, cambia el nombre en <code>panel.js</code>.</p>
+            </div>
+
+            <form id="sales-form" novalidate>
+              <div class="field-group">
+                <label for="sale-client">Cliente</label>
+                <input id="sale-client" name="clientName" type="text" required minlength="2" />
+                <small class="field-error" aria-live="polite"></small>
+              </div>
+              <div class="field-group">
+                <label for="sale-amount">Importe</label>
+                <input id="sale-amount" name="amount" type="number" min="0" step="0.01" required />
+                <small class="field-error" aria-live="polite"></small>
+              </div>
+              <div class="field-group full">
+                <label for="sale-notes">Notas</label>
+                <textarea id="sale-notes" name="notes" placeholder="Notas opcionales"></textarea>
+                <small class="field-error" aria-live="polite"></small>
+              </div>
+              <div class="form-actions full">
+                <button class="btn btn-primary" type="submit">Guardar venta</button>
+                <p id="sale-form-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="section" style="padding-top: 0;">
+          <div class="section-head">
+            <p class="eyebrow">Actividad comercial</p>
+            <h2>Ventas registradas</h2>
+          </div>
+          <div id="sales-list" class="mini-cases"></div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>
